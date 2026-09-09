@@ -1,13 +1,13 @@
 # 🐾 Petify – Online Pet Marketplace
 
-## 📌 Overview
+## Overview
 **Petify** is a web-based pet marketplace platform that connects **pet sellers and buyers** in a secure and user-friendly environment. The system allows users to browse pet listings, communicate with sellers, and manage listings efficiently.
 
 This project demonstrates key concepts in **full-stack web development**, including UI design, backend logic, and database management.
 
 ---
 
-## 🎯 Purpose
+## Purpose
 Petify aims to solve:
 - Lack of **trusted platforms** for buying pets  
 - Difficulty finding **verified sellers**  
@@ -15,27 +15,27 @@ Petify aims to solve:
 
 ---
 
-## 👥 User Roles
+## User Roles
 
-### 🧑 Buyer
+### Buyer
 - Browse and search for pets  
 - View pet details  
 - Contact sellers  
 - Leave reviews  
 
-### 🏪 Seller
+### Seller
 - Create and manage pet listings  
 - Respond to buyer messages  
 - Update or remove listings  
 
-### 🛠️ Admin
+### Admin
 - Approve or reject sellers  
 - Monitor listings  
 - Manage users and reports  
 
 ---
 
-## 🚀 Features
+## Features
 - 🔐 User Authentication (Login/Register)  
 - 🐶 Pet Listings (Create, Edit, Delete)  
 - 🔍 Search & Filter System  
@@ -46,7 +46,7 @@ Petify aims to solve:
 
 ---
 
-## 🖥️ Pages / Screens
+## Pages / Screens
 - Home Page  
 - Login / Register  
 - Dashboard  
@@ -59,7 +59,7 @@ Petify aims to solve:
 
 ---
 
-## 🗄️ Database Structure (Core Tables)
+## Database Structure (Core Tables)
 - Users  
 - Pets  
 - Listings  
@@ -70,7 +70,7 @@ Petify aims to solve:
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 ### Frontend
 - HTML5  
@@ -85,7 +85,7 @@ Petify aims to solve:
 
 ---
 
-## 🎨 Design System
+## Design System
 - **Primary Color:** `#4CAF50` (Green)  
 - **Secondary Color:** `#2196F3` (Blue)  
 - **Accent Color:** `#FF9800` (Orange)  
@@ -95,7 +95,7 @@ Petify aims to solve:
 
 ---
 
-## 🔄 System Workflow
+## System Workflow
 1. User registers or logs in  
 2. Seller posts pet listings  
 3. Buyer searches and views pets  
@@ -105,14 +105,14 @@ Petify aims to solve:
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 - No integrated payment system  
 - Transactions handled outside the platform  
 - Requires admin moderation  
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 - 💳 Online payment integration  
 - 🤖 AI-based pet recommendations  
 - 📍 Advanced location-based search  
@@ -123,7 +123,7 @@ Petify aims to solve:
 
 ---
 
-## 🧠 Learning Objectives
+## Learning Objectives
 - Web application development  
 - Database design (MySQL)  
 - Authentication systems  
@@ -132,7 +132,7 @@ Petify aims to solve:
 
 ---
 
-## 📌 Conclusion
+## Conclusion
 Petify is a **structured and scalable pet marketplace system** focused on:
 - Trust  
 - Simplicity  
