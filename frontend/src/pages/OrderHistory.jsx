@@ -1,86 +1,7 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { getBuyerOrders } from '../api/orders'
 import Footer from '../components/Footer'
-
-const styles = {
-  page: {
-    backgroundColor: '#FDF5ED',
-    minHeight: '100vh',
-    fontFamily: 'monospace',
-    color: '#482E1D',
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  main: {
-    flex: 1,
-    padding: '30px 40px',
-  },
-  heading: {
-    color: '#482E1D',
-    marginBottom: '24px',
-  },
-  table: {
-    width: '100%',
-    borderCollapse: 'collapse',
-    fontSize: '13px',
-  },
-  th: {
-    backgroundColor: '#8D4F33',
-    color: '#FDF5ED',
-    padding: '10px',
-    textAlign: 'left',
-  },
-  tdEven: {
-    padding: '10px',
-    backgroundColor: '#FDF5ED',
-    verticalAlign: 'middle',
-  },
-  tdOdd: {
-    padding: '10px',
-    backgroundColor: '#ffffff',
-    verticalAlign: 'middle',
-  },
-  thumbnail: {
-    width: '50px',
-    height: '50px',
-    objectFit: 'cover',
-    borderRadius: '6px',
-  },
-  thumbnailPlaceholder: {
-    width: '50px',
-    height: '50px',
-    background: '#e0cfc0',
-    borderRadius: '6px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '10px',
-    color: '#8D4F33',
-  },
-  emptyMsg: {
-    color: '#8D4F33',
-    fontStyle: 'italic',
-    padding: '16px 0',
-  },
-  loadingMsg: {
-    color: '#8D4F33',
-    fontStyle: 'italic',
-    padding: '16px 0',
-  },
-}
-
-function statusBadge(status) {
-  const isConfirmed = status === 'confirmed'
-  const isCancelled = status === 'cancelled'
-
-  return {
-    padding: '3px 8px',
-    borderRadius: '12px',
-    fontSize: '11px',
-    background: isConfirmed ? '#d4edda' : isCancelled ? '#f8d7da' : '#e2e3e5',
-    color: isConfirmed ? '#155724' : isCancelled ? '#721c24' : '#383d41',
-  }
-}
 
 function formatDate(dateStr) {
   if (!dateStr) return '—'
@@ -88,7 +9,10 @@ function formatDate(dateStr) {
 }
 
 function formatPrice(price) {
-  return `Br ${Number(price).toFixed(2)}`
+  return `Br ${Number(price || 0).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`
 }
 
 export default function OrderHistory() {
@@ -97,64 +21,157 @@ export default function OrderHistory() {
 
   useEffect(() => {
     async function fetchOrders() {
-      const data = await getBuyerOrders()
-      setOrders(Array.isArray(data) ? data : [])
-      setLoading(false)
+      try {
+        const data = await getBuyerOrders()
+        setOrders(Array.isArray(data) ? data : [])
+      } catch {
+        setOrders([])
+      } finally {
+        setLoading(false)
+      }
     }
     fetchOrders()
   }, [])
 
   return (
-    <div style={styles.page}>
-      <div style={styles.main}>
-        <h1 style={styles.heading}>My Orders</h1>
+    <div className="flex min-h-screen w-full flex-col items-center bg-[#fdf5ed]">
+      {/* ── Header ── */}
+      <section className="flex w-full max-w-[1280px] flex-col items-start gap-2 px-6 pt-6 pb-8 sm:px-10">
+        <span className="font-['DM_Sans'] text-[13px] font-[700] leading-[18px] tracking-[0.08em] text-[#8d4f33]">
+          ACCOUNT
+        </span>
+        <div className="flex w-full flex-wrap items-end justify-between gap-4">
+          <h1 className="font-['Bricolage_Grotesque'] text-[38px] font-[800] leading-[44px] tracking-[-0.03em] text-[#482e1d] sm:text-[48px] sm:leading-[52px]">
+            My orders
+          </h1>
+          <Link
+            to="/shop"
+            className="rounded-full border border-solid border-[#482E1D] px-5 py-2.5 font-['DM_Sans'] text-[14px] font-[600] leading-[18px] text-[#482e1d] no-underline transition-colors hover:bg-[#482e1d] hover:text-[#fdf5ed]"
+          >
+            Browse more pets →
+          </Link>
+        </div>
+      </section>
 
-        {loading ? (
-          <p style={styles.loadingMsg}>Loading orders…</p>
-        ) : orders.length === 0 ? (
-          <p style={styles.emptyMsg}>No orders yet.</p>
-        ) : (
-          <table style={styles.table}>
-            <thead>
-              <tr>
-                <th style={styles.th}>Pet Photo</th>
-                <th style={styles.th}>Pet Name</th>
-                <th style={styles.th}>Price Paid</th>
-                <th style={styles.th}>Date</th>
-                <th style={styles.th}>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {orders.map((order, idx) => {
-                const td = idx % 2 === 0 ? styles.tdEven : styles.tdOdd
-                return (
-                  <tr key={order.id}>
-                    <td style={td}>
-                      {order.photo_url ? (
-                        <img
-                          src={order.photo_url}
-                          alt={order.pet_name}
-                          style={styles.thumbnail}
-                        />
-                      ) : (
-                        <div style={styles.thumbnailPlaceholder}>No photo</div>
-                      )}
-                    </td>
-                    <td style={td}>{order.pet_name || '—'}</td>
-                    <td style={td}>{formatPrice(order.price_paid ?? order.price)}</td>
-                    <td style={td}>{formatDate(order.created_at)}</td>
-                    <td style={td}>
-                      <span style={statusBadge(order.status)}>
-                        {order.status}
-                      </span>
-                    </td>
+      {/* ── Orders Card ── */}
+      <section className="flex w-full max-w-[1280px] flex-1 flex-col items-start px-6 pb-24 sm:px-10">
+        <div className="flex w-full flex-col items-start overflow-hidden rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff]">
+          <div className="flex w-full items-center justify-between px-6 py-5">
+            <div className="flex items-center gap-3">
+              <h2 className="font-['Bricolage_Grotesque'] text-[24px] font-[800] leading-[28px] text-[#482e1d]">
+                Order history
+              </h2>
+              <span className="rounded-full bg-[#F3E2D6] px-2.5 py-0.5 font-['DM_Sans'] text-[13px] font-[700] leading-[18px] text-[#8d4f33]">
+                {orders.length}
+              </span>
+            </div>
+          </div>
+
+          {loading ? (
+            <div className="w-full border-t border-solid border-[#e0d5cc] px-6 py-12 text-center font-['DM_Sans'] text-[15px] text-[#6b4c3b]">
+              Loading orders…
+            </div>
+          ) : orders.length === 0 ? (
+            <div className="w-full px-6 pb-6">
+              <div className="flex w-full flex-col items-center gap-3 rounded-[18px] border-2 border-dashed border-[#e0d5cc] bg-[#fdf5ed] px-6 py-12 text-center">
+                <div className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-[#f3e2d6]">
+                  <span className="font-['Inter'] text-[26px] leading-[30px]">
+                    📦
+                  </span>
+                </div>
+                <span className="font-['DM_Sans'] text-[16px] font-[700] leading-[22px] text-[#482e1d]">
+                  No orders yet
+                </span>
+                <span className="max-w-[360px] font-['DM_Sans'] text-[14px] font-[400] leading-[20px] text-[#6b4c3b]">
+                  Once you adopt a pet from the Shop, your confirmed orders will
+                  appear here.
+                </span>
+                <Link
+                  to="/shop"
+                  className="mt-1 rounded-full bg-[#8d4f33] px-6 py-2.5 font-['DM_Sans'] text-[14px] font-[600] text-[#fdf5ed] no-underline transition-opacity hover:opacity-90"
+                >
+                  Browse pets
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[600px] border-collapse">
+                <thead>
+                  <tr className="border-y border-solid border-[#e0d5cc] bg-[#fbf1e8]">
+                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                      PET
+                    </th>
+                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                      PRICE PAID
+                    </th>
+                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                      DATE
+                    </th>
+                    <th className="px-6 py-3 text-right font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                      STATUS
+                    </th>
                   </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        )}
-      </div>
+                </thead>
+                <tbody>
+                  {orders.map((order) => {
+                    const isConfirmed = order.status === 'confirmed'
+                    const isCancelled = order.status === 'cancelled'
+                    const statusLabel = order.status
+                      ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                      : 'Confirmed'
+
+                    return (
+                      <tr
+                        key={order.id}
+                        className="border-b border-solid border-[#f0e6dd] last:border-b-0"
+                      >
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            {order.photo_url ? (
+                              <img
+                                src={order.photo_url}
+                                alt={order.pet_name}
+                                className="h-12 w-12 flex-none rounded-xl object-cover"
+                              />
+                            ) : (
+                              <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#f3e2d6] text-lg">
+                                🐾
+                              </div>
+                            )}
+                            <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
+                              {order.pet_name || '—'}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 font-['DM_Sans'] text-[15px] font-[700] text-[#8d4f33]">
+                          {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
+                        </td>
+                        <td className="px-6 py-4 font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+                          {formatDate(order.created_at)}
+                        </td>
+                        <td className="px-6 py-4 text-right">
+                          <span
+                            className={`inline-block rounded-full px-3 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                              isConfirmed
+                                ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                                : isCancelled
+                                ? 'bg-[#F7E1DC] text-[#b3412e]'
+                                : 'bg-[#F3E2D6] text-[#8d4f33]'
+                            }`}
+                          >
+                            {statusLabel}
+                          </span>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
 
       <Footer />
     </div>

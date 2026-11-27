@@ -1,118 +1,24 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { getListings } from '../api/listings'
 import ListingCard from '../components/ListingCard'
 import Footer from '../components/Footer'
 
-const styles = {
-  page: {
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column',
-    backgroundColor: '#FDF5ED',
-    color: '#482E1D',
-    fontFamily: 'system-ui, sans-serif',
-  },
-  main: {
-    flex: 1,
-  },
-  content: {
-    padding: '20px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    gap: '30px',
-    alignItems: 'center',
-  },
-  rightContent: {
-    width: '100%',
-  },
-  rightContentP: {
-    fontWeight: 400,
-    fontSize: '30px',
-    fontFamily:
-      'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif',
-    margin: '0 0 8px 0',
-  },
-  rightContentSpan: {
-    fontWeight: 700,
-    fontSize: '50px',
-    display: 'block',
-  },
-  leftContent: {
-    width: '100%',
-  },
-  searchBar: {
-    borderRadius: '15px',
-    border: '1px solid #e0d5cc',
-    padding: '15px 10px',
-    width: '100%',
-    boxSizing: 'border-box',
-    fontSize: 'large',
-    backgroundColor: '#ffffff',
-    color: '#482E1D',
-    outline: 'none',
-    fontFamily: 'inherit',
-  },
-  filterRow: {
-    display: 'flex',
-    gap: '15px',
-    padding: '0 20px 20px 20px',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-  },
-  select: {
-    borderRadius: '10px',
-    border: '1px solid #e0d5cc',
-    padding: '10px 14px',
-    fontSize: '15px',
-    backgroundColor: '#ffffff',
-    color: '#482E1D',
-    cursor: 'pointer',
-    fontFamily: 'inherit',
-    outline: 'none',
-  },
-  priceInput: {
-    borderRadius: '10px',
-    border: '1px solid #e0d5cc',
-    padding: '10px 14px',
-    fontSize: '15px',
-    width: '110px',
-    backgroundColor: '#ffffff',
-    color: '#482E1D',
-    fontFamily: 'inherit',
-    outline: 'none',
-  },
-  filterLabel: {
-    fontSize: '14px',
-    color: '#482E1D',
-    fontWeight: 500,
-  },
-  marketplace: {
-    padding: '20px',
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-    gap: '50px',
-  },
-  emptyMessage: {
-    padding: '60px 20px',
-    textAlign: 'center',
-    fontSize: '20px',
-    color: '#8D4F33',
-    gridColumn: '1 / -1',
-  },
-  loadingMessage: {
-    padding: '60px 20px',
-    textAlign: 'center',
-    fontSize: '18px',
-    color: '#8D4F33',
-    gridColumn: '1 / -1',
-  },
-}
+const SPECIES_TABS = [
+  { label: 'All', value: '' },
+  { label: 'Dog', value: 'Dog' },
+  { label: 'Cat', value: 'Cat' },
+  { label: 'Bird', value: 'Bird' },
+  { label: 'Rabbit', value: 'Rabbit' },
+  { label: 'Other', value: 'Other' },
+]
 
 export default function Shop() {
+  const [searchParams] = useSearchParams()
   const [listings, setListings] = useState([])
   const [loading, setLoading] = useState(true)
-  const [search, setSearch] = useState('')
-  const [species, setSpecies] = useState('')
+  const [search, setSearch] = useState(() => searchParams.get('search') || '')
+  const [species, setSpecies] = useState(() => searchParams.get('species') || '')
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
 
@@ -130,12 +36,7 @@ export default function Shop() {
     }
   }, [])
 
-  // Initial fetch
-  useEffect(() => {
-    fetchListings({})
-  }, [fetchListings])
-
-  // Re-fetch when species, minPrice, or maxPrice change (immediate)
+  // Re-fetch when species, minPrice, or maxPrice change (also handles initial mount)
   useEffect(() => {
     fetchListings({ search, species, minPrice, maxPrice })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -152,76 +53,145 @@ export default function Shop() {
   }
 
   return (
-    <div style={styles.page}>
-      <main style={styles.main}>
-        {/* Top content section */}
-        <section style={styles.content}>
-          <div style={styles.rightContent}>
-            <p style={styles.rightContentP}>Our Market Place</p>
-            <span style={styles.rightContentSpan}>Find Your New Family Member</span>
+    <div className="flex min-h-screen w-full flex-col items-center bg-[#fdf5ed]">
+      {/* ── Header & Filter Bar ── */}
+      <section className="flex w-full max-w-[1280px] flex-col items-start gap-6 px-6 py-8 sm:px-10">
+        <div className="flex w-full flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col items-start gap-2">
+            <span className="font-['DM_Sans'] text-[13px] font-[700] leading-[18px] tracking-[0.08em] text-[#8d4f33]">
+              SHOP
+            </span>
+            <h1 className="font-['Bricolage_Grotesque'] text-[40px] font-[800] leading-[46px] tracking-[-0.035em] text-[#482e1d] sm:text-[56px] sm:leading-[60px]">
+              Find your pet
+            </h1>
           </div>
-          <div style={styles.leftContent}>
+          <span className="font-['DM_Sans'] text-[15px] font-[500] leading-[22px] text-[#6b4c3b]">
+            {loading
+              ? 'Loading pets…'
+              : `${listings.length} pet${listings.length === 1 ? '' : 's'} available`}
+          </span>
+        </div>
+
+        {/* Filter bar */}
+        <div className="flex w-full flex-col items-stretch gap-3 rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] px-3 py-3 shadow-[0px_8px_24px_0px_#482e1d0f] lg:flex-row lg:items-center">
+          {/* Search input */}
+          <div className="flex h-12 grow items-center gap-2 rounded-full bg-[#fdf5ed] px-4">
+            <svg
+              className="flex-none text-[18px]"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="11"
+                cy="11"
+                rx="7"
+                ry="7"
+                fill="none"
+                stroke="rgb(141 79 51)"
+                strokeWidth="2"
+              />
+              <path
+                d="m20 20-3.5-3.5"
+                fill="none"
+                stroke="rgb(141 79 51)"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
             <input
-              style={styles.searchBar}
               type="text"
-              placeholder="Search breed or name"
+              placeholder="Search by name or breed…"
               value={search}
               onChange={handleSearchChange}
               aria-label="Search pets"
+              className="w-full border-none bg-transparent font-['DM_Sans'] text-[15px] font-[400] leading-[20px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
             />
           </div>
-        </section>
 
-        {/* Filter row */}
-        <div style={styles.filterRow}>
-          <select
-            style={styles.select}
-            value={species}
-            onChange={(e) => setSpecies(e.target.value)}
-            aria-label="Filter by species"
-          >
-            <option value="">All Species</option>
-            <option value="Dog">Dog</option>
-            <option value="Cat">Cat</option>
-            <option value="Bird">Bird</option>
-            <option value="Rabbit">Rabbit</option>
-            <option value="Other">Other</option>
-          </select>
+          {/* Species pills */}
+          <div className="flex flex-wrap items-center gap-1 rounded-2xl bg-[#fdf5ed] px-1 py-1 sm:rounded-full">
+            {SPECIES_TABS.map((tab) => {
+              const active = species === tab.value
+              return (
+                <button
+                  key={tab.label}
+                  type="button"
+                  onClick={() => setSpecies(tab.value)}
+                  className={
+                    active
+                      ? "cursor-pointer rounded-full border-none bg-[#482E1D] px-4 py-2 font-['DM_Sans'] text-[14px] font-[600] leading-[18px] text-[#fdf5ed] transition-colors"
+                      : "cursor-pointer rounded-full border-none bg-transparent px-3 py-2 font-['DM_Sans'] text-[14px] font-[500] leading-[18px] text-[#6b4c3b] transition-colors hover:text-[#482e1d]"
+                  }
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
 
-          <span style={styles.filterLabel}>Price:</span>
-          <input
-            style={styles.priceInput}
-            type="number"
-            placeholder="Min Br"
-            value={minPrice}
-            min="0"
-            onChange={(e) => setMinPrice(e.target.value)}
-            aria-label="Minimum price"
-          />
-          <input
-            style={styles.priceInput}
-            type="number"
-            placeholder="Max Br"
-            value={maxPrice}
-            min="0"
-            onChange={(e) => setMaxPrice(e.target.value)}
-            aria-label="Maximum price"
-          />
+          {/* Min / Max price */}
+          <div className="flex items-center gap-2">
+            <div className="flex h-12 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 sm:w-[120px] sm:flex-none">
+              <span className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#8d4f33]">
+                Br
+              </span>
+              <input
+                type="number"
+                placeholder="Min"
+                value={minPrice}
+                min="0"
+                onChange={(e) => setMinPrice(e.target.value)}
+                aria-label="Minimum price"
+                className="w-full border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
+              />
+            </div>
+            <span className="font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#a08c7e]">
+              –
+            </span>
+            <div className="flex h-12 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 sm:w-[120px] sm:flex-none">
+              <span className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#8d4f33]">
+                Br
+              </span>
+              <input
+                type="number"
+                placeholder="Max"
+                value={maxPrice}
+                min="0"
+                onChange={(e) => setMaxPrice(e.target.value)}
+                aria-label="Maximum price"
+                className="w-full border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
+              />
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Listings grid */}
-        <section style={styles.marketplace}>
-          {loading ? (
-            <p style={styles.loadingMessage}>Loading pets...</p>
-          ) : listings.length === 0 ? (
-            <p style={styles.emptyMessage}>No pets found.</p>
-          ) : (
-            listings.map((listing) => (
+      {/* ── Listings Grid ── */}
+      <section className="flex w-full max-w-[1280px] flex-1 flex-col items-start gap-6 px-6 pb-24 sm:px-10">
+        {loading ? (
+          <div className="w-full rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] py-16 text-center font-['DM_Sans'] text-[16px] text-[#6b4c3b]">
+            Loading pets…
+          </div>
+        ) : listings.length === 0 ? (
+          <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-[#e0d5cc] bg-[#ffffff] py-16 text-center">
+            <span className="text-3xl">🐾</span>
+            <span className="font-['Bricolage_Grotesque'] text-[22px] font-[800] text-[#482e1d]">
+              No pets found
+            </span>
+            <span className="font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+              Try adjusting your search or clearing the filters.
+            </span>
+          </div>
+        ) : (
+          <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {listings.map((listing) => (
               <ListingCard key={listing.id} listing={listing} />
-            ))
-          )}
-        </section>
-      </main>
+            ))}
+          </div>
+        )}
+      </section>
 
       <Footer />
     </div>
