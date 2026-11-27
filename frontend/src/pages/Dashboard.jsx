@@ -46,7 +46,8 @@ export default function Dashboard() {
     setLoadingListings(true)
     try {
       const data = await getListings({ mine: true })
-      setListings(Array.isArray(data) ? data : [])
+      const list = Array.isArray(data) ? data : []
+      setListings(user?.id ? list.filter((l) => l.seller_id === user.id) : list)
     } catch {
       setListings([])
     } finally {
@@ -534,8 +535,19 @@ export default function Dashboard() {
             {/* Mobile cards */}
             <div className="flex w-full flex-col divide-y divide-[#f0e6dd] border-t border-solid border-[#e0d5cc] md:hidden">
               {loadingListings ? (
-                <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
-                  Loading listings…
+                <div className="flex animate-pulse flex-col divide-y divide-[#f0e6dd] px-5">
+                  {Array.from({ length: 3 }).map((_, i) => (
+                    <div key={i} className="flex items-center justify-between gap-3 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="h-12 w-12 rounded-xl bg-[#f3e2d6]" />
+                        <div className="flex flex-col gap-2">
+                          <div className="h-4 w-24 rounded-full bg-[#f3e2d6]" />
+                          <div className="h-3 w-32 rounded-full bg-[#fdf5ed]" />
+                        </div>
+                      </div>
+                      <div className="h-6 w-14 rounded-full bg-[#f3e2d6]" />
+                    </div>
+                  ))}
                 </div>
               ) : filteredListings.length === 0 ? (
                 <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
@@ -634,8 +646,22 @@ export default function Dashboard() {
                 </div>
 
                 {loadingListings ? (
-                  <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
-                    Loading listings…
+                  <div className="flex animate-pulse flex-col divide-y divide-[#f0e6dd] px-6">
+                    {Array.from({ length: 3 }).map((_, i) => (
+                      <div key={i} className="flex items-center justify-between gap-4 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="h-11 w-11 rounded-xl bg-[#f3e2d6]" />
+                          <div className="flex flex-col gap-2">
+                            <div className="h-4 w-24 rounded-full bg-[#f3e2d6]" />
+                            <div className="h-3 w-32 rounded-full bg-[#fdf5ed]" />
+                          </div>
+                        </div>
+                        <div className="h-4 w-16 rounded-full bg-[#fdf5ed]" />
+                        <div className="h-4 w-12 rounded-full bg-[#fdf5ed]" />
+                        <div className="h-4 w-20 rounded-full bg-[#f3e2d6]" />
+                        <div className="h-6 w-16 rounded-full bg-[#f3e2d6]" />
+                      </div>
+                    ))}
                   </div>
                 ) : filteredListings.length === 0 ? (
                   <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
@@ -731,8 +757,15 @@ export default function Dashboard() {
             </h2>
 
             {loadingOrders ? (
-              <div className="w-full py-8 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
-                Loading orders…
+              <div className="flex w-full animate-pulse flex-col divide-y divide-[#f0e6dd]">
+                {Array.from({ length: 2 }).map((_, i) => (
+                  <div key={i} className="flex items-center justify-between gap-4 py-4">
+                    <div className="h-4 w-28 rounded-full bg-[#f3e2d6]" />
+                    <div className="h-4 w-20 rounded-full bg-[#f3e2d6]" />
+                    <div className="h-4 w-24 rounded-full bg-[#fdf5ed]" />
+                    <div className="h-6 w-20 rounded-full bg-[#f3e2d6]" />
+                  </div>
+                ))}
               </div>
             ) : orders.length === 0 ? (
               <div className="flex w-full flex-col items-center gap-2 rounded-[18px] border-2 border-dashed border-[#e0d5cc] bg-[#fdf5ed] px-6 py-10">

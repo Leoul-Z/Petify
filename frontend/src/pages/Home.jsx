@@ -56,6 +56,7 @@ export default function Home() {
   const [search, setSearch] = useState('')
   const [species, setSpecies] = useState('')
   const [listings, setListings] = useState([])
+  const [loadingListings, setLoadingListings] = useState(true)
 
   useEffect(() => {
     getListings()
@@ -67,6 +68,7 @@ export default function Home() {
       .catch(() => {
         // Fall back to showcase cards if API is unreachable
       })
+      .finally(() => setLoadingListings(false))
   }, [])
 
   function handleSearchSubmit(e) {
@@ -250,7 +252,27 @@ export default function Home() {
         </div>
 
         <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {displayedPets.map((pet, idx) => {
+          {loadingListings
+            ? Array.from({ length: 4 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex animate-pulse flex-col overflow-hidden rounded-[28px] border border-solid border-[#e0d5cc] bg-[#ffffff]"
+                >
+                  <div className="h-60 w-full bg-[#f3e2d6]" />
+                  <div className="flex w-full flex-col gap-3 px-5 py-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="h-6 w-28 rounded-full bg-[#f3e2d6]" />
+                      <div className="h-6 w-14 rounded-full bg-[#f3e2d6]" />
+                    </div>
+                    <div className="h-4 w-36 rounded-full bg-[#fdf5ed]" />
+                    <div className="flex items-center justify-between border-t border-dashed border-[#e0d5cc] pt-3">
+                      <div className="h-6 w-24 rounded-full bg-[#f3e2d6]" />
+                      <div className="h-10 w-10 rounded-full bg-[#f3e2d6]" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            : displayedPets.map((pet, idx) => {
             const target = pet.id ? `/pet/${pet.id}` : '/shop'
             const formattedPrice = Number(pet.price_usd).toLocaleString(undefined, {
               maximumFractionDigits: 2,

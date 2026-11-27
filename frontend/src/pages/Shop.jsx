@@ -171,8 +171,26 @@ export default function Shop() {
       {/* ── Listings Grid ── */}
       <section className="flex w-full max-w-[1280px] flex-1 flex-col items-start gap-6 px-6 pb-24 sm:px-10">
         {loading ? (
-          <div className="w-full rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] py-16 text-center font-['DM_Sans'] text-[16px] text-[#6b4c3b]">
-            Loading pets…
+          <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex animate-pulse flex-col overflow-hidden rounded-[28px] border border-solid border-[#e0d5cc] bg-[#ffffff]"
+              >
+                <div className="h-60 w-full bg-[#f3e2d6]" />
+                <div className="flex w-full flex-col gap-3 px-5 py-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="h-6 w-28 rounded-full bg-[#f3e2d6]" />
+                    <div className="h-6 w-14 rounded-full bg-[#f3e2d6]" />
+                  </div>
+                  <div className="h-4 w-36 rounded-full bg-[#fdf5ed]" />
+                  <div className="flex items-center justify-between border-t border-dashed border-[#e0d5cc] pt-3">
+                    <div className="h-6 w-24 rounded-full bg-[#f3e2d6]" />
+                    <div className="h-10 w-10 rounded-full bg-[#f3e2d6]" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : listings.length === 0 ? (
           <div className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-[#e0d5cc] bg-[#ffffff] py-16 text-center">

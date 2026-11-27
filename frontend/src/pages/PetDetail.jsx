@@ -68,9 +68,24 @@ export default function PetDetail() {
   if (loading) {
     return (
       <div className="flex min-h-screen w-full flex-col items-center bg-[#fdf5ed]">
-        <main className="flex w-full max-w-[1280px] flex-1 items-center justify-center px-6 py-24 sm:px-10">
-          <div className="rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] px-10 py-8 font-['DM_Sans'] text-[16px] font-[500] text-[#6b4c3b]">
-            Loading pet details…
+        <main className="flex w-full max-w-[1280px] flex-1 flex-col items-start gap-8 px-6 pt-4 pb-24 sm:px-10">
+          <div className="h-9 w-32 animate-pulse rounded-full bg-[#f3e2d6]" />
+          <div className="grid w-full animate-pulse grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="h-[340px] w-full rounded-[32px] bg-[#f3e2d6] sm:h-[480px] lg:col-span-7" />
+            <div className="flex flex-col gap-5 rounded-[32px] border border-solid border-[#e0d5cc] bg-[#ffffff] p-7 sm:p-9 lg:col-span-5">
+              <div className="flex justify-between">
+                <div className="h-7 w-20 rounded-full bg-[#f3e2d6]" />
+                <div className="h-7 w-24 rounded-full bg-[#f3e2d6]" />
+              </div>
+              <div className="h-10 w-48 rounded-full bg-[#f3e2d6]" />
+              <div className="h-8 w-32 rounded-full bg-[#f3e2d6]" />
+              <div className="flex gap-3 border-y border-dashed border-[#e0d5cc] py-4">
+                <div className="h-14 w-28 rounded-2xl bg-[#fdf5ed]" />
+                <div className="h-14 w-24 rounded-2xl bg-[#fdf5ed]" />
+              </div>
+              <div className="h-20 w-full rounded-2xl bg-[#fdf5ed]" />
+              <div className="h-[52px] w-full rounded-full bg-[#f3e2d6]" />
+            </div>
           </div>
         </main>
         <Footer />

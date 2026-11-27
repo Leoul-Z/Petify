@@ -68,8 +68,20 @@ export default function OrderHistory() {
           </div>
 
           {loading ? (
-            <div className="w-full border-t border-solid border-[#e0d5cc] px-6 py-12 text-center font-['DM_Sans'] text-[15px] text-[#6b4c3b]">
-              Loading orders…
+            <div className="flex w-full animate-pulse flex-col divide-y divide-[#f0e6dd] border-t border-solid border-[#e0d5cc] px-6">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="flex items-center justify-between gap-4 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="h-12 w-12 rounded-xl bg-[#f3e2d6]" />
+                    <div className="flex flex-col gap-2">
+                      <div className="h-4 w-28 rounded-full bg-[#f3e2d6]" />
+                      <div className="h-3 w-20 rounded-full bg-[#fdf5ed]" />
+                    </div>
+                  </div>
+                  <div className="h-4 w-20 rounded-full bg-[#f3e2d6]" />
+                  <div className="h-6 w-20 rounded-full bg-[#f3e2d6]" />
+                </div>
+              ))}
             </div>
           ) : orders.length === 0 ? (
             <div className="w-full px-6 pb-6">
