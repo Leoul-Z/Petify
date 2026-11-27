@@ -3,6 +3,7 @@ const BASE = `${API}/api/listings`
 
 export async function getListings(filters = {}) {
   const params = new URLSearchParams()
+  if (filters.mine) params.set('mine', '1')
   if (filters.search) params.set('search', filters.search)
   if (filters.species) params.set('species', filters.species)
   if (filters.minPrice) params.set('min_price', filters.minPrice)

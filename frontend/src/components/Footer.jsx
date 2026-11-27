@@ -9,7 +9,7 @@ export default function Footer() {
             to="/"
             className="w-full font-['Bricolage_Grotesque'] text-[28px] font-[800] leading-[32px] text-[#fdf5ed] no-underline"
           >
-            🐾 petify
+            🐾 Petify
           </Link>
           <span className="w-full font-['DM_Sans'] text-[15px] font-[400] leading-[24px] text-[#e0d5cc]">
             Connecting loving homes with pets that need them.

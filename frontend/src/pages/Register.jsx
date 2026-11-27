@@ -65,7 +65,7 @@ export default function Register() {
             </span>
           </div>
           <span className="font-['Bricolage_Grotesque'] text-[26px] font-[800] leading-[28px] tracking-[-0.02em] text-[#fdf5ed]">
-            petify
+            Petify
           </span>
         </Link>
 
@@ -95,7 +95,7 @@ export default function Register() {
           </div>
 
           {/* Role selector cards */}
-          <div className="grid w-full grid-cols-2 items-start gap-3">
+          <div className="grid w-full grid-cols-1 items-start gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setRole('buyer')}
@@ -239,7 +239,7 @@ export default function Register() {
             )}
 
             {/* Live password checklist */}
-            <div className="grid w-full grid-cols-2 items-start gap-x-4 gap-y-1.5 pt-1">
+            <div className="grid w-full grid-cols-1 items-start gap-x-4 gap-y-1.5 pt-1 sm:grid-cols-2">
               <PasswordCheck met={hasUpper} label="Uppercase letter" />
               <PasswordCheck met={hasLower} label="Lowercase letter" />
               <PasswordCheck met={hasMinLen} label="8+ characters" />

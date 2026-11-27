@@ -132,8 +132,8 @@ export default function Shop() {
           </div>
 
           {/* Min / Max price */}
-          <div className="flex items-center gap-2">
-            <div className="flex h-12 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 sm:w-[120px] sm:flex-none">
+          <div className="flex w-full items-center gap-2 lg:w-auto">
+            <div className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 lg:w-[120px] lg:flex-none">
               <span className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#8d4f33]">
                 Br
               </span>
@@ -144,13 +144,13 @@ export default function Shop() {
                 min="0"
                 onChange={(e) => setMinPrice(e.target.value)}
                 aria-label="Minimum price"
-                className="w-full border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
+                className="w-full min-w-0 border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
               />
             </div>
             <span className="font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#a08c7e]">
               –
             </span>
-            <div className="flex h-12 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 sm:w-[120px] sm:flex-none">
+            <div className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-[#fdf5ed] px-4 lg:w-[120px] lg:flex-none">
               <span className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#8d4f33]">
                 Br
               </span>
@@ -161,7 +161,7 @@ export default function Shop() {
                 min="0"
                 onChange={(e) => setMaxPrice(e.target.value)}
                 aria-label="Maximum price"
-                className="w-full border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
+                className="w-full min-w-0 border-none bg-transparent font-['DM_Sans'] text-[14px] font-[400] leading-[18px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
               />
             </div>
           </div>

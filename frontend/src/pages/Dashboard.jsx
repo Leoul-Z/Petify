@@ -45,7 +45,7 @@ export default function Dashboard() {
   async function fetchListings() {
     setLoadingListings(true)
     try {
-      const data = await getListings()
+      const data = await getListings({ mine: true })
       setListings(Array.isArray(data) ? data : [])
     } catch {
       setListings([])
@@ -220,7 +220,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={handleNewListingClick}
-            className="cursor-pointer rounded-full border-none bg-[#8D4F33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] leading-[20px] text-[#fdf5ed] transition-opacity hover:opacity-90"
+            className="w-full cursor-pointer rounded-full border-none bg-[#8D4F33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] leading-[20px] text-[#fdf5ed] transition-opacity hover:opacity-90 sm:w-auto"
           >
             + New listing
           </button>
@@ -312,8 +312,8 @@ export default function Dashboard() {
           </div>
 
           {/* Species & Breed */}
-          <div className="flex w-full items-start gap-3">
-            <div className="flex grow basis-0 flex-col items-start gap-1.5">
+          <div className="grid w-full grid-cols-1 items-start gap-3 sm:grid-cols-2">
+            <div className="flex flex-col items-start gap-1.5">
               <label
                 htmlFor="pet-species"
                 className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#482e1d]"
@@ -373,8 +373,8 @@ export default function Dashboard() {
           </div>
 
           {/* Age & Price */}
-          <div className="flex w-full items-start gap-3">
-            <div className="flex grow basis-0 flex-col items-start gap-1.5">
+          <div className="grid w-full grid-cols-1 items-start gap-3 sm:grid-cols-2">
+            <div className="flex flex-col items-start gap-1.5">
               <label
                 htmlFor="pet-age"
                 className="font-['DM_Sans'] text-[13px] font-[600] leading-[18px] text-[#482e1d]"
@@ -531,7 +531,86 @@ export default function Dashboard() {
               />
             </div>
 
-            <div className="w-full overflow-x-auto">
+            {/* Mobile cards */}
+            <div className="flex w-full flex-col divide-y divide-[#f0e6dd] border-t border-solid border-[#e0d5cc] md:hidden">
+              {loadingListings ? (
+                <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+                  Loading listings…
+                </div>
+              ) : filteredListings.length === 0 ? (
+                <div className="px-6 py-10 text-center font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+                  No listings found.
+                </div>
+              ) : (
+                filteredListings.map((listing) => {
+                  const statusLabel = listing.status
+                    ? listing.status.charAt(0).toUpperCase() + listing.status.slice(1)
+                    : 'Active'
+                  const isActive = listing.status === 'active'
+                  return (
+                    <div key={listing.id} className="flex flex-col gap-3 p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          {listing.photo_url ? (
+                            <img
+                              src={listing.photo_url}
+                              alt={listing.name}
+                              className="h-12 w-12 flex-none rounded-xl object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#f3e2d6] text-lg">
+                              🐾
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="truncate font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
+                              {listing.name}
+                            </p>
+                            <p className="truncate font-['DM_Sans'] text-[13px] text-[#6b4c3b]">
+                              {listing.species} • {listing.breed} • {listing.age_months} mo
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className={`flex-none rounded-full px-2.5 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                            isActive
+                              ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                              : 'bg-[#F3E2D6] text-[#8d4f33]'
+                          }`}
+                        >
+                          {statusLabel}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#8d4f33]">
+                          {formatPrice(listing.price_usd)}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => populateFormForEdit(listing)}
+                            className="cursor-pointer rounded-full border border-solid border-[#E0D5CC] bg-transparent px-3.5 py-1.5 font-['DM_Sans'] text-[13px] font-[600] text-[#482e1d]"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(listing.id)}
+                            className="cursor-pointer rounded-full border-none bg-[#F7E1DC] px-3.5 py-1.5 font-['DM_Sans'] text-[13px] font-[600] text-[#b3412e]"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })
+              )}
+            </div>
+
+            {/* Desktop table */}
+            <div className="hidden w-full overflow-x-auto md:block">
               <div className="min-w-[640px]">
                 <div className="flex w-full items-center gap-4 border-y border-solid border-[#e0d5cc] bg-[#fbf1e8] px-6 py-3">
                   <span className="grow basis-0 font-['DM_Sans'] text-[12px] font-[700] leading-[16px] tracking-[0.06em] text-[#6b4c3b]">
@@ -670,61 +749,93 @@ export default function Dashboard() {
                 </span>
               </div>
             ) : (
-              <div className="w-full overflow-x-auto">
-                <table className="w-full min-w-[520px] border-collapse">
-                  <thead>
-                    <tr className="border-y border-solid border-[#e0d5cc] bg-[#fbf1e8]">
-                      <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                        PET NAME
-                      </th>
-                      <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                        PRICE
-                      </th>
-                      <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                        DATE
-                      </th>
-                      <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                        BUYER
-                      </th>
-                      <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                        STATUS
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {orders.map((order) => (
-                      <tr
-                        key={order.id}
-                        className="border-b border-solid border-[#f0e6dd] last:border-b-0"
-                      >
-                        <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] font-[700] text-[#482e1d]">
+              <>
+                {/* Mobile order cards */}
+                <div className="flex w-full flex-col divide-y divide-[#f0e6dd] md:hidden">
+                  {orders.map((order) => (
+                    <div key={order.id} className="flex flex-col gap-2 py-3.5 first:pt-0 last:pb-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
                           {order.pet_name || '—'}
-                        </td>
-                        <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] font-[700] text-[#8d4f33]">
-                          {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
-                        </td>
-                        <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
-                          {formatDate(order.created_at)}
-                        </td>
-                        <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] text-[#482e1d]">
-                          {order.buyer_name || '—'}
-                        </td>
-                        <td className="px-4 py-3.5">
-                          <span
-                            className={`rounded-full px-2.5 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
-                              order.status === 'confirmed'
-                                ? 'bg-[#E3EDE4] text-[#2f5e3d]'
-                                : 'bg-[#F7E1DC] text-[#b3412e]'
-                            }`}
-                          >
-                            {order.status}
-                          </span>
-                        </td>
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                            order.status === 'confirmed'
+                              ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                              : 'bg-[#F7E1DC] text-[#b3412e]'
+                          }`}
+                        >
+                          {order.status}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between text-[13px] font-['DM_Sans'] text-[#6b4c3b]">
+                        <span>Buyer: {order.buyer_name || '—'}</span>
+                        <span>{formatDate(order.created_at)}</span>
+                      </div>
+                      <span className="font-['DM_Sans'] text-[14px] font-[700] text-[#8d4f33]">
+                        {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop table */}
+                <div className="hidden w-full overflow-x-auto md:block">
+                  <table className="w-full min-w-[520px] border-collapse">
+                    <thead>
+                      <tr className="border-y border-solid border-[#e0d5cc] bg-[#fbf1e8]">
+                        <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                          PET NAME
+                        </th>
+                        <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                          PRICE
+                        </th>
+                        <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                          DATE
+                        </th>
+                        <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                          BUYER
+                        </th>
+                        <th className="px-4 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                          STATUS
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {orders.map((order) => (
+                        <tr
+                          key={order.id}
+                          className="border-b border-solid border-[#f0e6dd] last:border-b-0"
+                        >
+                          <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] font-[700] text-[#482e1d]">
+                            {order.pet_name || '—'}
+                          </td>
+                          <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] font-[700] text-[#8d4f33]">
+                            {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
+                          </td>
+                          <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+                            {formatDate(order.created_at)}
+                          </td>
+                          <td className="px-4 py-3.5 font-['DM_Sans'] text-[14px] text-[#482e1d]">
+                            {order.buyer_name || '—'}
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <span
+                              className={`rounded-full px-2.5 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                                order.status === 'confirmed'
+                                  ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                                  : 'bg-[#F7E1DC] text-[#b3412e]'
+                              }`}
+                            >
+                              {order.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </div>

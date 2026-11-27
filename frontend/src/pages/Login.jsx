@@ -57,7 +57,7 @@ export default function Login() {
             </span>
           </div>
           <span className="font-['Bricolage_Grotesque'] text-[26px] font-[800] leading-[28px] tracking-[-0.02em] text-[#fdf5ed]">
-            petify
+            Petify
           </span>
         </Link>
 

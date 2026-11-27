@@ -8,13 +8,22 @@ $method = $_SERVER['REQUEST_METHOD'];
 if ($method === 'GET') {
     $pdo = get_db();
 
+    $mine      = isset($_GET['mine'])      && $_GET['mine'] === '1';
     $search    = isset($_GET['search'])    ? trim($_GET['search'])    : null;
     $species   = isset($_GET['species'])   ? trim($_GET['species'])   : null;
     $min_price = isset($_GET['min_price']) ? $_GET['min_price']       : null;
     $max_price = isset($_GET['max_price']) ? $_GET['max_price']       : null;
 
-    $sql    = "SELECT * FROM listings WHERE status = 'active'";
-    $params = [];
+    if ($mine) {
+        if (empty($_SESSION['user_id'])) {
+            json_response(['error' => 'Unauthenticated'], 401);
+        }
+        $sql    = "SELECT * FROM listings WHERE seller_id = ? AND status != 'deleted'";
+        $params = [$_SESSION['user_id']];
+    } else {
+        $sql    = "SELECT * FROM listings WHERE status = 'active'";
+        $params = [];
+    }
 
     if ($search !== null && $search !== '') {
         $sql     .= " AND (name ILIKE ? OR breed ILIKE ?)";

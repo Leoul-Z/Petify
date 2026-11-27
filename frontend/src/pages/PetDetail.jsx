@@ -297,12 +297,12 @@ export default function PetDetail() {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
               <button
                 type="button"
                 onClick={handleCloseModal}
                 disabled={orderLoading}
-                className="cursor-pointer rounded-full border border-solid border-[#e0d5cc] bg-transparent px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] text-[#482e1d] hover:border-[#8d4f33] disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-full border border-solid border-[#e0d5cc] bg-transparent px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] text-[#482e1d] hover:border-[#8d4f33] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 Cancel
               </button>
@@ -310,7 +310,7 @@ export default function PetDetail() {
                 type="button"
                 onClick={handleConfirmPay}
                 disabled={orderLoading}
-                className="cursor-pointer rounded-full border-none bg-[#8d4f33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[700] text-[#fdf5ed] shadow-[0px_8px_20px_0px_#8d4f3340] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full cursor-pointer rounded-full border-none bg-[#8d4f33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[700] text-[#fdf5ed] shadow-[0px_8px_20px_0px_#8d4f3340] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {orderLoading ? 'Processing…' : 'Confirm & Pay'}
               </button>

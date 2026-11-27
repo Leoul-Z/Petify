@@ -88,13 +88,13 @@ export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col items-center bg-[#fdf5ed]">
       {/* ── Hero ── */}
-      <section className="flex w-full max-w-[1280px] flex-col items-center gap-14 px-6 pt-10 pb-20 sm:px-10 lg:flex-row">
-        <div className="flex grow basis-0 flex-col items-start gap-7">
-          <h1 className="w-full font-['Bricolage_Grotesque'] text-[48px] font-[800] leading-[1.02] tracking-[-0.035em] text-[#482e1d] sm:text-[64px] lg:text-[76px] lg:leading-[76px]">
+      <section className="flex w-full max-w-[1280px] flex-col items-center gap-10 px-5 pt-6 pb-16 sm:px-10 sm:pt-10 sm:pb-20 lg:flex-row lg:gap-14">
+        <div className="flex w-full grow basis-0 flex-col items-start gap-6 sm:gap-7">
+          <h1 className="w-full font-['Bricolage_Grotesque'] text-[40px] font-[800] leading-[1.04] tracking-[-0.035em] text-[#482e1d] sm:text-[64px] lg:text-[76px] lg:leading-[76px]">
             Find your new family member.
           </h1>
 
-          <p className="w-full max-w-[480px] font-['DM_Sans'] text-[18px] font-[400] leading-[28px] text-[#6b4c3b]">
+          <p className="w-full max-w-[480px] font-['DM_Sans'] text-[16px] font-[400] leading-[26px] text-[#6b4c3b] sm:text-[18px] sm:leading-[28px]">
             Dogs, cats, birds and rabbits from verified sellers. Browse, meet,
             and bring them home safely.
           </p>
@@ -102,9 +102,9 @@ export default function Home() {
           {/* Search bar */}
           <form
             onSubmit={handleSearchSubmit}
-            className="flex w-full max-w-[540px] flex-wrap items-center gap-2 rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] px-2 py-2 shadow-[0px_8px_24px_0px_#482e1d14] sm:flex-nowrap sm:rounded-full"
+            className="flex w-full max-w-[540px] flex-col items-stretch gap-2 rounded-3xl border border-solid border-[#e0d5cc] bg-[#ffffff] p-2.5 shadow-[0px_8px_24px_0px_#482e1d14] sm:flex-row sm:items-center sm:rounded-full sm:px-2 sm:py-2"
           >
-            <div className="flex grow items-center gap-2 px-3">
+            <div className="flex grow items-center gap-2 px-3 py-2 sm:py-0">
               <svg
                 className="flex-none text-[18px]"
                 width="1em"
@@ -135,16 +135,16 @@ export default function Home() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name or breed…"
                 aria-label="Search by name or breed"
-                className="w-full border-none bg-transparent font-['DM_Sans'] text-[15px] font-[400] leading-[20px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
+                className="w-full min-w-0 border-none bg-transparent font-['DM_Sans'] text-[15px] font-[400] leading-[20px] text-[#482e1d] placeholder:text-[#a08c7e] focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center border-l border-solid border-[#e0d5cc] px-3">
+            <div className="flex items-center border-t border-solid border-[#e0d5cc] px-3 pt-2 sm:border-t-0 sm:border-l sm:pt-0">
               <select
                 value={species}
                 onChange={(e) => setSpecies(e.target.value)}
                 aria-label="Filter by species"
-                className="cursor-pointer border-none bg-transparent font-['DM_Sans'] text-[14px] font-[600] leading-[18px] text-[#482e1d] focus:outline-none"
+                className="w-full cursor-pointer border-none bg-transparent py-1 font-['DM_Sans'] text-[14px] font-[600] leading-[18px] text-[#482e1d] focus:outline-none sm:w-auto sm:py-0"
               >
                 <option value="">All species</option>
                 <option value="Dog">Dogs</option>
@@ -157,7 +157,7 @@ export default function Home() {
 
             <button
               type="submit"
-              className="cursor-pointer rounded-full border-none bg-[#8D4F33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] leading-[20px] text-[#fdf5ed] transition-opacity hover:opacity-90"
+              className="w-full cursor-pointer rounded-full border-none bg-[#8D4F33] px-6 py-3 font-['DM_Sans'] text-[15px] font-[600] leading-[20px] text-[#fdf5ed] transition-opacity hover:opacity-90 sm:w-auto"
             >
               Search
             </button>
@@ -181,7 +181,31 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right collage */}
+        {/* Mobile 2x2 photo grid */}
+        <div className="grid w-full grid-cols-2 gap-3 sm:hidden">
+          <img
+            alt="Happy dogs"
+            className="aspect-square w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80"
+          />
+          <img
+            alt="Curious cat"
+            className="aspect-square w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80"
+          />
+          <img
+            alt="Cute rabbit"
+            className="aspect-square w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=600&q=80"
+          />
+          <img
+            alt="Colorful bird"
+            className="aspect-square w-full rounded-2xl object-cover"
+            src="https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=400&q=80"
+          />
+        </div>
+
+        {/* Desktop/Tablet collage */}
         <div className="relative hidden h-[540px] w-[540px] flex-none items-start sm:flex">
           <img
             alt="Happy dogs"

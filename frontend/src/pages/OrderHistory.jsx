@@ -95,80 +95,141 @@ export default function OrderHistory() {
               </div>
             </div>
           ) : (
-            <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[600px] border-collapse">
-                <thead>
-                  <tr className="border-y border-solid border-[#e0d5cc] bg-[#fbf1e8]">
-                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                      PET
-                    </th>
-                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                      PRICE PAID
-                    </th>
-                    <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                      DATE
-                    </th>
-                    <th className="px-6 py-3 text-right font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
-                      STATUS
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.map((order) => {
-                    const isConfirmed = order.status === 'confirmed'
-                    const isCancelled = order.status === 'cancelled'
-                    const statusLabel = order.status
-                      ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
-                      : 'Confirmed'
+            <>
+              {/* Mobile order cards */}
+              <div className="flex w-full flex-col divide-y divide-[#f0e6dd] border-t border-solid border-[#e0d5cc] md:hidden">
+                {orders.map((order) => {
+                  const isConfirmed = order.status === 'confirmed'
+                  const isCancelled = order.status === 'cancelled'
+                  const statusLabel = order.status
+                    ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                    : 'Confirmed'
 
-                    return (
-                      <tr
-                        key={order.id}
-                        className="border-b border-solid border-[#f0e6dd] last:border-b-0"
-                      >
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-3">
-                            {order.photo_url ? (
-                              <img
-                                src={order.photo_url}
-                                alt={order.pet_name}
-                                className="h-12 w-12 flex-none rounded-xl object-cover"
-                              />
-                            ) : (
-                              <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#f3e2d6] text-lg">
-                                🐾
-                              </div>
-                            )}
-                            <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
+                  return (
+                    <div key={order.id} className="flex flex-col gap-3 p-5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          {order.photo_url ? (
+                            <img
+                              src={order.photo_url}
+                              alt={order.pet_name}
+                              className="h-12 w-12 flex-none rounded-xl object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#f3e2d6] text-lg">
+                              🐾
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="truncate font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
                               {order.pet_name || '—'}
-                            </span>
+                            </p>
+                            <p className="font-['DM_Sans'] text-[13px] text-[#6b4c3b]">
+                              {formatDate(order.created_at)}
+                            </p>
                           </div>
-                        </td>
-                        <td className="px-6 py-4 font-['DM_Sans'] text-[15px] font-[700] text-[#8d4f33]">
+                        </div>
+                        <span
+                          className={`flex-none rounded-full px-3 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                            isConfirmed
+                              ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                              : isCancelled
+                              ? 'bg-[#F7E1DC] text-[#b3412e]'
+                              : 'bg-[#F3E2D6] text-[#8d4f33]'
+                          }`}
+                        >
+                          {statusLabel}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between border-t border-dashed border-[#e0d5cc] pt-2.5">
+                        <span className="font-['DM_Sans'] text-[13px] text-[#6b4c3b]">
+                          Price paid
+                        </span>
+                        <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#8d4f33]">
                           {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
-                        </td>
-                        <td className="px-6 py-4 font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
-                          {formatDate(order.created_at)}
-                        </td>
-                        <td className="px-6 py-4 text-right">
-                          <span
-                            className={`inline-block rounded-full px-3 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
-                              isConfirmed
-                                ? 'bg-[#E3EDE4] text-[#2f5e3d]'
-                                : isCancelled
-                                ? 'bg-[#F7E1DC] text-[#b3412e]'
-                                : 'bg-[#F3E2D6] text-[#8d4f33]'
-                            }`}
-                          >
-                            {statusLabel}
-                          </span>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+                        </span>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden w-full overflow-x-auto md:block">
+                <table className="w-full min-w-[600px] border-collapse">
+                  <thead>
+                    <tr className="border-y border-solid border-[#e0d5cc] bg-[#fbf1e8]">
+                      <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                        PET
+                      </th>
+                      <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                        PRICE PAID
+                      </th>
+                      <th className="px-6 py-3 text-left font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                        DATE
+                      </th>
+                      <th className="px-6 py-3 text-right font-['DM_Sans'] text-[12px] font-[700] tracking-[0.06em] text-[#6b4c3b]">
+                        STATUS
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {orders.map((order) => {
+                      const isConfirmed = order.status === 'confirmed'
+                      const isCancelled = order.status === 'cancelled'
+                      const statusLabel = order.status
+                        ? order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                        : 'Confirmed'
+
+                      return (
+                        <tr
+                          key={order.id}
+                          className="border-b border-solid border-[#f0e6dd] last:border-b-0"
+                        >
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-3">
+                              {order.photo_url ? (
+                                <img
+                                  src={order.photo_url}
+                                  alt={order.pet_name}
+                                  className="h-12 w-12 flex-none rounded-xl object-cover"
+                                />
+                              ) : (
+                                <div className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#f3e2d6] text-lg">
+                                  🐾
+                                </div>
+                              )}
+                              <span className="font-['DM_Sans'] text-[15px] font-[700] text-[#482e1d]">
+                                {order.pet_name || '—'}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 font-['DM_Sans'] text-[15px] font-[700] text-[#8d4f33]">
+                            {formatPrice(order.price_usd ?? order.price_paid ?? order.price)}
+                          </td>
+                          <td className="px-6 py-4 font-['DM_Sans'] text-[14px] text-[#6b4c3b]">
+                            {formatDate(order.created_at)}
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <span
+                              className={`inline-block rounded-full px-3 py-1 font-['DM_Sans'] text-[12px] font-[700] ${
+                                isConfirmed
+                                  ? 'bg-[#E3EDE4] text-[#2f5e3d]'
+                                  : isCancelled
+                                  ? 'bg-[#F7E1DC] text-[#b3412e]'
+                                  : 'bg-[#F3E2D6] text-[#8d4f33]'
+                              }`}
+                            >
+                              {statusLabel}
+                            </span>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </section>
