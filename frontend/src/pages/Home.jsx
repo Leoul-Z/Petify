@@ -331,10 +331,10 @@ export default function Home() {
         </h2>
         <div className="grid w-full grid-cols-1 items-start gap-6 md:grid-cols-3">
           <div className="flex flex-col items-start gap-4 self-stretch rounded-[28px] bg-[#f3e2d6] px-8 py-8">
-            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#8d4f33]">
-              <span className="font-['Inter'] text-[22px] font-[400] leading-[24px] text-[#ffffff]">
-                ✓
-              </span>
+            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#8d4f33] text-[#ffffff]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
             </div>
             <span className="w-full font-['Bricolage_Grotesque'] text-[26px] font-[800] leading-[30px] text-[#482e1d]">
               Verified sellers
@@ -346,10 +346,11 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col items-start gap-4 self-stretch rounded-[28px] bg-[#482e1d] px-8 py-8">
-            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#fdf5ed]">
-              <span className="font-['Inter'] text-[22px] font-[400] leading-[24px] text-[#482e1d]">
-                🛡
-              </span>
+            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#fdf5ed] text-[#482e1d]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
             </div>
             <span className="w-full font-['Bricolage_Grotesque'] text-[26px] font-[800] leading-[30px] text-[#fdf5ed]">
               Safe adoption
@@ -361,10 +362,10 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col items-start gap-4 self-stretch rounded-[28px] border border-solid border-[#e0d5cc] bg-[#ffffff] px-8 py-8">
-            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#f3e2d6]">
-              <span className="font-['Inter'] text-[22px] font-[400] leading-[24px] text-[#8d4f33]">
-                ♥
-              </span>
+            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[#f3e2d6] text-[#8d4f33]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
             </div>
             <span className="w-full font-['Bricolage_Grotesque'] text-[26px] font-[800] leading-[30px] text-[#482e1d]">
               Find your match
